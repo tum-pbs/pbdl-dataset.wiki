@@ -14,7 +14,7 @@ Additionally, it accepts the following keyword arguments:
 - `sel_sims`: Select specific simulations. By default, all simulations are included.
 - `trim_start`/`trim_end`: Discard the initial or final sequence of frames, which may be uninteresting.
 - `step_size`: Use every k-th frame (thinning out datasets with many frames). By default the step size is 1.
-- `normalize`: Choose from the [available normalization strategies](Normalization). By default normalization is disabled.
+- `normalize_data`/`normalize_const`: Choose from the [available normalization strategies](Normalization). By default normalization is disabled.
 - `batch_size`: Define the number of samples in each batch.
 - `shuffle`: Determine whether the samples should be provided in a random order.
 - `intermediate_time_steps`: If enabled, not only the initial and target frames are supplied but also all intermediate frames. Useful for computing accumulated errors over multiple time steps.
@@ -66,7 +66,7 @@ loader = Dataloader(
     time_steps=10,
     sel_sims=[0, 1],
     step_size=3,
-    normalize=True,
+    normalize_data="std",
     batch_size=3,
     shuffle=True,
 )
@@ -118,7 +118,6 @@ loader = Dataloader(
     PREDHORZ,
     step_size=20,
     intermediate_time_steps=True,
-    normalize=False,
     batch_size=16,
     batch_by_const=[0],
     ret_batch_const=True,

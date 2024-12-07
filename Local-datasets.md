@@ -1,4 +1,4 @@
-In addition to global datasets, the dataloader also looks for local datasets in the `local_datasets_dir` directory. This directory can either be set in the [config](Config.md) or specified when initializing the loader. If you have [generated an hdf5 file](Dataset-structure) it is sufficient to place it in the local dataset directory; the file name will be used as the dataset name.
+In addition to global datasets, the dataloader also looks for local datasets in the `local_datasets_dir` directory. This directory can either be set in the [config](Config.md) or specified when initializing the loader. If you have [generated an hdf5 file](Create-datasets) it is sufficient to place it in the local dataset directory; the file name will be used as the dataset name.
 
 You can use local datasets just like global datasets:
 ```python
